@@ -1,0 +1,24 @@
+{
+  "servers": [
+    {
+      "name": "github.com/postmanlabs/postman-mcp-server",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@postman/postman-mcp-server",
+        "--minimal",
+        "--region us"
+      ],
+      "env": {}
+    }
+  ],
+  "inputs": [
+    {
+      "id": "POSTMAN_API_KEY",
+      "type": "promptString",
+      "description": "Enter your Postman API key (used for Postman MCP server authentication)"
+    }
+  ]
+}
+

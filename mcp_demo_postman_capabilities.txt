@@ -1,0 +1,15 @@
+Postman MCP server setup (Blackbox):
+- Server name in blackbox_mcp_settings.json: github.com/postmanlabs/postman-mcp-server
+- Transport: stdio
+- Command: npx -y @postman/postman-mcp-server --minimal --region us
+
+Capability demonstration:
+- You MUST provide a valid Postman API key via POSTMAN_API_KEY for the local (stdio) server.
+- After adding your key, run the server and invoke a tool (example tool call depends on the toolset exposed by the server).
+
+Verification steps:
+1) Set env var and run (PowerShell):
+   $env:POSTMAN_API_KEY="<YOUR_KEY>"; npx -y @postman/postman-mcp-server --minimal --region us
+2) Once Blackbox connects, ask the MCP host to list tools (typically via a “listTools” request in MCP).
+   Expected result: a JSON response containing tool names/capabilities.
+

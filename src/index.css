@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-sf-bg:        #0a1120;
+  --color-sf-surface:   #0f1623;
+  --color-sf-card:      #131f2e;
+  --color-sf-border:    #1e2a3a;
+  --color-sf-border2:   #2a3a50;
+  --color-sf-text:      #e2e8f0;
+  --color-sf-muted:     #64748b;
+  --color-sf-faint:     #4a6080;
+  --color-sf-blue:      #3b82f6;
+  --color-sf-blue-dark: #1d4ed8;
+  --color-sf-green:     #22c55e;
+  --color-sf-red:       #ef4444;
+  --color-sf-amber:     #f59e0b;
+  --color-sf-purple:    #8b5cf6;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--color-sf-bg);
+  color: var(--color-sf-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+.pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }

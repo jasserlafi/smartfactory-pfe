@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Worker or Supervisor profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "code": { "type": "string", "description": "Unique worker code (e.g., OUV001)" },
+        "name": { "type": "string" },
+        "qualification": { "type": "string", "enum": ["Q1", "Q2", "Q3"] },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "email": { "type": "string", "format": "email" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "isOnline": { "type": "boolean" }
+      },
+      "required": ["uid", "code", "name", "qualification", "role"]
+    },
+    "Machine": {
+      "title": "Machine",
+      "description": "Industrial machine status and parameters",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "location": { "type": "string" },
+        "status": { "type": "string", "enum": ["NORMAL", "STOPPED", "MAINTENANCE", "ERROR"] },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "temperature": { "type": "number" },
+            "pressure": { "type": "number" },
+            "speed": { "type": "number" },
+            "vibration": { "type": "number" }
+          }
+        },
+        "thresholds": {
+          "type": "object",
+          "properties": {
+            "maxTemperature": { "type": "number" },
+            "maxPressure": { "type": "number" },
+            "maxSpeed": { "type": "number" },
+            "maxVibration": { "type": "number" }
+          }
+        },
+        "lastWorkerId": { "type": "string" },
+        "lastOperationCode": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "status"]
+    },
+    "Operation": {
+      "title": "Operation",
+      "description": "Log of a machine operation",
+      "type": "object",
+      "properties": {
+        "workerId": { "type": "string" },
+        "machineId": { "type": "string" },
+        "operationCode": { "type": "integer" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "duration": { "type": "number", "description": "Duration in seconds" }
+      },
+      "required": ["workerId", "machineId", "operationCode", "timestamp"]
+    },
+    "Alert": {
+      "title": "Alert",
+      "description": "Notification of a parameter threshold breach",
+      "type": "object",
+      "properties": {
+        "machineId": { "type": "string" },
+        "machineName": { "type": "string" },
+        "parameter": { "type": "string" },
+        "value": { "type": "number" },
+        "threshold": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["NEW", "ACKNOWLEDGED", "RESOLVED"] }
+      },
+      "required": ["machineId", "parameter", "value", "threshold", "timestamp", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/machines/{machineId}": {
+      "schema": "Machine",
+      "description": "Machine status"
+    },
+    "/operations/{operationId}": {
+      "schema": "Operation",
+      "description": "Operation logs"
+    },
+    "/alerts/{alertId}": {
+      "schema": "Alert",
+      "description": "Alert notifications"
+    }
+  }
+}

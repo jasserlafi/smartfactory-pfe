@@ -1,0 +1,5 @@
+{
+  "name": "SmartFactory",
+  "description": "Industrial management system for machine control, worker authentication, and real-time production supervision with simulated IoT integration and instant alert broadcasting.",
+  "requestFramePermissions": []
+}

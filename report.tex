@@ -1,0 +1,69 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+
+\title{\textbf{Smart Factory Supervision System: Final Project Report}}
+\author{Engineering Team}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report details the implementation of a real-time Smart Factory supervision system. The project integrates IoT telemetry, automated worker management, and a local AI diagnostic agent to provide a comprehensive monitoring solution for industrial environments.
+\end{abstract}
+
+\section{Introduction}
+The Smart Factory project aims to bridge the gap between industrial hardware and modern web-based supervision. By leveraging real-time data ingestion and event-driven architecture, the system provides supervisors with instant visibility into machine performance, safety compliance, and operator availability.
+
+\section{Technical Stack}
+The system is built using a modern full-stack architecture:
+\begin{itemize}
+    \item \textbf{Frontend:} React 18 with TypeScript and Tailwind CSS.
+    \item \textbf{Backend:} Node.js with Express and Socket.io.
+    \item \textbf{Persistence:} Hybrid storage using Google Cloud Firestore and PostgreSQL.
+    \item \textbf{Real-Time:} WebSocket-based telemetry stream via Socket.io.
+    \item \textbf{Intelligence:} Local Deterministic QA Agent for offline diagnostics.
+\end{itemize}
+
+\section{System Architecture}
+The architecture follows an \textit{Event-Driven} pattern. Telemetry data from machine sensors is processed by the server and broadcasted to all connected clients using WebSockets. 
+
+\subsection{Data Persistence Strategy}
+A multi-tier caching and persistence strategy ensures high availability:
+\begin{enumerate}
+    \item \textbf{Tier 1:} In-memory Map caches for ultra-low latency dashboard updates.
+    \item \textbf{Tier 2:} Firestore for cloud synchronization and multi-user state.
+    \item \textbf{Tier 3:} PostgreSQL for structured historical logging (Operations \& Audits).
+\end{enumerate}
+
+\section{Core Features}
+\begin{itemize}
+    \item \textbf{Real-Time Telemetry:} Tracking temperature, vibration, and rotational speed.
+    \item \textbf{AI Analyst:} A local diagnostic agent capable of answering complex natural language queries about factory state.
+    \item \textbf{Safety Enforcement:} Automated machine shutdown logic when no authorized operator is detected.
+    \item \textbf{Alert Management:} Multi-severity alert system with instant broadcast notifications.
+\end{itemize}
+
+\section{Implementation Details}
+The frontend utilizes a modular component-based structure. Real-time updates are handled via custom React hooks that synchronize the global application state with the backend WebSocket stream.
+
+\section{Conclusion}
+The Smart Factory project successfully demonstrates a scalable and resilient approach to industrial monitoring. The use of local AI and hybrid persistence ensures that the system remains operational even in network-constrained environments.
+
+\end{document}
